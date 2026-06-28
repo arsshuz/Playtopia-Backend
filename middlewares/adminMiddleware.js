@@ -1,21 +1,13 @@
-import User from "../models/User.js";
-
-const admin = async (req, res, next) => {
-  try {
-    const user = await User.findById(req.user.id);
-
-
-    if (user.role !== "admin") {
-      return res.status(403).json({ 
-        success: false, 
-        message: "Access denied. Admins only." 
-      });
-    }
-
-    next(); 
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Server Error" });
+// req.user is set by verifyToken (JWT decoded payload).
+// No extra DB query needed — role is already in the token.
+const admin = (req, res, next) => {
+  if (!req.user || req.user.role !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Access denied. Admins only."
+    });
   }
+  next();
 };
 
 export default admin;

@@ -1,8 +1,9 @@
-import app from "./app.js";
-import dotenv from "dotenv";
-import connectDB from "./config/db.js";
+// IMPORTANT: env.js MUST be the first import — it calls dotenv.config()
+// before any other module reads process.env
+import "./src/env.js";
 
-dotenv.config();
+import app from "./app.js";
+import connectDB from "./config/db.js";
 
 connectDB();
 

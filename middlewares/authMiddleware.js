@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
-import User from "../models/User.js";
 
-export const verifyToken = async (req, res, next) => {
+// Optimized: decode JWT only — no extra DB round-trip.
+// This eliminates the "login lag" caused by a second DB query on every request.
+export const verifyToken = (req, res, next) => {
   let token = null;
 
   if (req.cookies?.token) {
@@ -21,14 +22,13 @@ export const verifyToken = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
-    req.user = await User.findById(decoded.id).select("-password");
-
+    // Attach decoded payload as req.user — contains id and role
+    req.user = decoded;
     next();
   } catch (err) {
     return res.status(401).json({
       success: false,
-      message: "Token invalid or expired"
+      message: "Token invalid or expired. Please login again."
     });
   }
 };

@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true
+    default: null   // null for Google-only accounts
   },
   role: {
     type: String,
@@ -22,6 +22,15 @@ const userSchema = new mongoose.Schema({
   isBlocked: {
     type: Boolean,
     default: false
+  },
+  googleId: {
+    type: String,
+    default: null,
+    sparse: true   // sparse index allows multiple nulls without unique conflict
+  },
+  avatar: {
+    type: String,
+    default: null
   }
 }, { timestamps: true });
 

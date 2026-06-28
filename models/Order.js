@@ -26,7 +26,7 @@ const OrderSchema = new mongoose.Schema({
   total: { type: Number, required: true },
 
   payment: {
-    method: { type: String, enum: ["Online"], default: "COD" },
+    method: { type: String, enum: ["Online"], default: "Online" },
     status: { type: String, enum: ["pending", "paid", "failed"], default: "pending" },
     transactionId: { type: String } 
   },
